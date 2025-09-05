@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  h1 Liste des étudiants
+   ul
+      each student in students
+       li
+          | #{student.name} - #{formatDate(student.birth)}
+          form(action="/delete-student", method="POST")
+            input(type="hidden", name="name", value=student.name)
+            button(type="submit") Supprimer
+          form(action="/edit-student", method="GET")
+            input(type="hidden", name="name", value=student.name)
+            button(type="submit") Modifier

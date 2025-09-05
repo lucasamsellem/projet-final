@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  h1 Formulaire d'ajout d'étudiant
+    form(action="/add-student", method="POST")
+      label(for="name") Nom:
+      input(type="text", name="name", id="name", required)
+      br
+      label(for="birth") Date d'anniversaire:
+      input(type="date", name="birth", id="birth", required)
+      br
+      button(type="submit") Ajouter
+
